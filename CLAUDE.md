@@ -1,0 +1,27 @@
+# HODL House — context for Claude Code
+
+A 3D crypto-themed landlord tycoon (a remake of the mechanics of "Papi Kos Simulator", with all-original art and names). Static site: no build step.
+
+## Files
+- `index.html` — the whole game, one file: UI (HUD, rails, dock, sheets, room panel), simulation, 3D world (three.js r128 from cdnjs, plus a 2D canvas fallback), wallet + on-chain shop, local saves.
+- `config.js` — `window.HODL_CONFIG`: chain preset, token/pool/shop addresses, price overrides, links. Purchases stay disabled until `tokenAddress` and `poolAddress` are valid.
+- `contracts/HodlShop.sol` — optional shop: `buy(itemId)` pulls the token straight from buyer to pool, records non-consumable ownership, `ownedItems(addr)` for restore. Not audited, never compiled yet.
+- `.github/workflows/pages.yml` — GitHub Pages deploy (copies index.html + config.js).
+
+## Where things are in index.html
+- `CFG` (merged with `window.HODL_CONFIG`), static data (`FAC`, `ARCH`, `PLOTS`, `SPEC`, `BLD`, `BIZ`, `SHARED`, `STAFF`, `ADS`, `COINS`, `MIS`, `DECOR`, `PAINT`, `PETS`, `FRAMES`, `UNL`).
+- State `S`, saved to localStorage key `hodlhouse.save.v1`; `migrate()` fills new fields on old saves.
+- Simulation: `onHour`, `onDay`, `onMonth`; 1 game day = 24 s at 1x.
+- On-chain module: `ONCHAIN` items (ids 1–11 exclusive, 101–103 gem packs), `W3` (raw EIP-1193 + hand-encoded ABI; selectors verified with keccak), `chainQuote` → `chainPay` (direct `transfer` to pool, or `approve` + `buy` on the shop) → receipt log verification → `grant`; `chainRestore` reads `ownedItems` or scans Transfer logs.
+- 3D: `init3D()` builds static scene (city grid, harbour, traffic, people via merged vertex-colour `person()`), `build()` rebuilds the dynamic layer when `sigOf()` changes; rooms have interiors (`roomInside`, `decor3d`), exclusives in `exclRoof` / `exclGround` / `fireworks`.
+- Debug: open with `#debug` to get `window.__g` (state, `onDay`, `onHour`, `ACT`, `openSheet`).
+
+## Open decisions / next steps
+1. Which Elysium: Kinetiq's (HYPE gas; testnet 99801 with RPC https://testnet-rpc.elysium.kinetiq.xyz; mainnet chain ID 99901 reported but RPC not yet published) or Vulcan Forged's (1339, LAVA). Config defaults to `elysium-kinetiq-testnet`.
+2. Fill `tokenAddress`, `poolAddress` (owner said "soon"), and optionally `shopAddress` after deploying HodlShop.
+3. Compile and test `HodlShop.sol` with Foundry on testnet; list items with `setItems` (ids/prices in README).
+4. Push to `github.com/lkus-app/hodl-house` and enable Pages (Settings → Pages → Source: GitHub Actions).
+5. Known limits: saves are local and editable; leaderboard players are sample data; on mobile the full 3D scene is heavy (Menu → Graphics → Low).
+
+## Testing that was done
+Headless Chrome with a three.js stub + mock EIP-1193 wallet: both payment modes, restore, gem packs, save code round-trip, 95-day simulation — no errors. Real three.js was verified in the owner's Chrome for the character code only.
