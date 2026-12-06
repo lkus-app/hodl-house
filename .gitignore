@@ -5,3 +5,6 @@ cache/
 broadcast/
 .env
 *.bak
+.vercel
+
+.vercel
