@@ -5,7 +5,7 @@ A 3D crypto-themed landlord tycoon (a remake of the mechanics of "Papi Kos Simul
 ## Files
 - `index.html` — the whole game, one file: UI (HUD, rails, dock, sheets, room panel), simulation, 3D world (three.js r128 from cdnjs, plus a 2D canvas fallback), wallet + on-chain shop, local saves.
 - `config.js` — `window.HODL_CONFIG`: chain preset, token/pool/shop addresses, price overrides, links. Purchases stay disabled until `tokenAddress` and `poolAddress` are valid.
-- `contracts/HodlShop.sol` — optional shop: `buy(itemId)` pulls the token straight from buyer to pool, records non-consumable ownership, `ownedItems(addr)` for restore. Not audited, never compiled yet.
+- `contracts/HodlShop.sol` — optional shop: `buy(itemId)` pulls the token straight from buyer to pool, records non-consumable ownership, `ownedItems(addr)` for restore. Not audited. Compiles with solc 0.8.24; Foundry tests in `test/HodlShop.t.sol` (run `forge test`; `HodlShopElysiumForkTest` reruns the suite on a fork of Elysium testnet 99801).
 - `.github/workflows/pages.yml` — GitHub Pages deploy (copies index.html + config.js).
 
 ## Where things are in index.html
@@ -19,7 +19,7 @@ A 3D crypto-themed landlord tycoon (a remake of the mechanics of "Papi Kos Simul
 ## Open decisions / next steps
 1. Which Elysium: Kinetiq's (HYPE gas; testnet 99801 with RPC https://testnet-rpc.elysium.kinetiq.xyz; mainnet chain ID 99901 reported but RPC not yet published) or Vulcan Forged's (1339, LAVA). Config defaults to `elysium-kinetiq-testnet`.
 2. Fill `tokenAddress`, `poolAddress` (owner said "soon"), and optionally `shopAddress` after deploying HodlShop.
-3. Compile and test `HodlShop.sol` with Foundry on testnet; list items with `setItems` (ids/prices in README).
+3. Compiled and tested (unit + Elysium testnet fork). Still to do: deploy to testnet with a funded key and list items with `setItems` (ids/prices in README).
 4. Push to `github.com/lkus-app/hodl-house` and enable Pages (Settings → Pages → Source: GitHub Actions).
 5. Known limits: saves are local and editable; leaderboard players are sample data; on mobile the full 3D scene is heavy (Menu → Graphics → Low).
 

@@ -30,6 +30,7 @@ contract HodlShop {
 
     error NotOwner();
     error ZeroAddress();
+    error NotAContract();
     error NotForSale();
     error AlreadyOwned();
     error TransferFailed();
@@ -41,6 +42,9 @@ contract HodlShop {
 
     constructor(address token_, address pool_) {
         if (token_ == address(0) || pool_ == address(0)) revert ZeroAddress();
+        // A call to an address without code succeeds with empty return data,
+        // which would let `buy` pass without moving any tokens.
+        if (token_.code.length == 0) revert NotAContract();
         token = token_;
         pool = pool_;
         owner = msg.sender;
@@ -57,8 +61,8 @@ contract HodlShop {
             owns[msg.sender][itemId] = true;
             _owned[msg.sender].push(itemId);
         }
-        _safeTransferFrom(msg.sender, pool, it.price);
         emit Purchased(msg.sender, itemId, it.price);
+        _safeTransferFrom(msg.sender, pool, it.price);
     }
 
     /// @notice Exclusive items a wallet owns, for restoring purchases in the game.
