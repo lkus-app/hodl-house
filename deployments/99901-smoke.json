@@ -1,0 +1,21 @@
+{
+  "chainId": 99901,
+  "note": "Mainnet smoke test with a worthless test token (script/SmokeTest.s.sol). Not the production shop.",
+  "date": "2026-12-06",
+  "deployer": "0x30c605c298A194478ad2c087A83F91f88a6B9D98",
+  "testToken": "0x56CFB9A8f70d5872787087C108b581BFA7CD7550",
+  "shop": "0x26709BBEf5528D90bd6d10B00f5183925aa5Fd8F",
+  "pool": "0x65cC6f860917d049A0d85bcC5980c00417a33141",
+  "txs": {
+    "deployToken": "0x58d3d3ec2d2b166f83c74d340dedf4d4a7086a889e807a2e0e1275214fd49577",
+    "deployShop": "0x594d5db5e198657614f901704d36ed5790edd4a6890eb57566d6d2855c8258a8",
+    "setItems": "0x7ac19276e04334753130af944bfd4a7b6fe23d562e928e1bc1799f09cbba1ca8",
+    "mint": "0x7ef890c08b2e6d35ea5815941b2fd20223b05e5ccb117972b13600b19ae1ff03",
+    "approve": "0xc0ac0aebadc0e99f85ec211d6818441eb3d7f708bc27ea858f14b1d12e846b17",
+    "buyFounderPass": "0xdcc823d5b7b58864b664cbf94e5817a1f460fc308fa915c3299c04702f98f630",
+    "buyGems1": "0xa569f0bbc8661e49674e30d548188d519a8c754496a1f5a256c2a30f6abb3a01",
+    "buyGems2": "0x349ab150236665983e70284d4a17182fd46e881180f83a371f650a3f97e19780",
+    "directTransfer": "0x36c3cc2ce5a82049b7250ccaba96c632400d980d76633ac86c8cfa19b81498b5"
+  },
+  "result": "all 9 succeeded; pool 820 tHODL, buyer 1180, shop 0, ownedItems [1]; total fee 0.00097879 HYPE"
+}

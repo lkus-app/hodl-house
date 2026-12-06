@@ -17,9 +17,9 @@ A 3D crypto-themed landlord tycoon (a remake of the mechanics of "Papi Kos Simul
 - Debug: open with `#debug` to get `window.__g` (state, `onDay`, `onHour`, `ACT`, `openSheet`).
 
 ## Open decisions / next steps
-1. Which Elysium: Kinetiq's (HYPE gas; testnet 99801 with RPC https://testnet-rpc.elysium.kinetiq.xyz; mainnet chain ID 99901 reported but RPC not yet published) or Vulcan Forged's (1339, LAVA). Config defaults to `elysium-kinetiq-testnet`.
+1. Config now defaults to Kinetiq Elysium mainnet `elysium-kinetiq` (99901, RPC https://rpc.elysium.kinetiq.xyz, explorer https://elysium.kinetiq.xyz). Was: Kinetiq's (HYPE gas; testnet 99801 with RPC https://testnet-rpc.elysium.kinetiq.xyz; mainnet chain ID 99901 reported but RPC not yet published) or Vulcan Forged's (1339, LAVA). Config defaults to `elysium-kinetiq-testnet`.
 2. Fill `tokenAddress`, `poolAddress` (owner said "soon"), and optionally `shopAddress` after deploying HodlShop.
-3. Compiled and tested (unit + Elysium testnet fork). Still to do: deploy to testnet with a funded key and list items with `setItems` (ids/prices in README).
+3. Compiled and tested (unit, testnet fork, mainnet fork, game E2E on a mainnet fork). Mainnet smoke test passed 2026-12-06 with a test token: `deployments/99901-smoke.json`, rerun with `script/SmokeTest.s.sol`. Still to do: deploy the real shop once the token exists and list items with `setItems` (ids/prices in README).
 4. Push to `github.com/lkus-app/hodl-house` and enable Pages (Settings → Pages → Source: GitHub Actions).
 5. Known limits: saves are local and editable; leaderboard players are sample data; on mobile the full 3D scene is heavy (Menu → Graphics → Low).
 
