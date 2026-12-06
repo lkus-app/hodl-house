@@ -29,7 +29,7 @@ Edit `config.js`:
 | --- | --- |
 | `chain` | Which network to use: `elysium-kinetiq-testnet`, `elysium-kinetiq` or `elysium-vulcan` (edit the presets if your chain details differ) |
 | `tokenAddress` | Your project token's ERC-20 contract |
-| `poolAddress` | The wallet that receives every purchase |
+| `poolAddress` | Where every purchase goes. Set to `0x000000000000000000000000000000000000dEaD`: every payment is burned, and the game says so |
 | `shopAddress` | Optional: the deployed `contracts/HodlShop.sol` |
 | `startBlock` | Where to start scanning when restoring direct-transfer purchases |
 | `prices` | Optional price overrides in whole tokens, by item id |

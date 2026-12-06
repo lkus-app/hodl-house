@@ -37,7 +37,7 @@ window.HODL_CONFIG = {
   },
 
   tokenAddress: '',   // ERC-20 contract of the project token, e.g. '0x1234…'
-  poolAddress: '',    // wallet that receives every purchase
+  poolAddress: '0x000000000000000000000000000000000000dEaD',    // receives every purchase; 0x…dEaD = burn
   shopAddress: '',    // optional: deployed contracts/HodlShop.sol (records ownership on-chain)
   startBlock: 0,      // first block to scan when restoring direct-transfer purchases
 

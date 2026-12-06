@@ -18,7 +18,7 @@ A 3D crypto-themed landlord tycoon (a remake of the mechanics of "Papi Kos Simul
 
 ## Open decisions / next steps
 1. Config now defaults to Kinetiq Elysium mainnet `elysium-kinetiq` (99901, RPC https://rpc.elysium.kinetiq.xyz, explorer https://elysium.kinetiq.xyz). Options: Kinetiq's (HYPE gas; testnet 99801 with RPC https://testnet-rpc.elysium.kinetiq.xyz; mainnet chain ID 99901 reported but RPC not yet published) or Vulcan Forged's (1339, LAVA).
-2. Fill `tokenAddress`, `poolAddress` (owner said "soon"), and optionally `shopAddress` after deploying HodlShop.
+2. Owner decided 2026-12-06: purchases are burned. `poolAddress` is `0x…dEaD` (`isBurn()` switches the game wording). When the owner sends the token CA: set `tokenAddress`, deploy HodlShop with pool = `0x…dEaD`, `setItems`, set `shopAddress`, redeploy Vercel, push.
 3. Compiled and tested (unit, testnet fork, mainnet fork, game E2E on a mainnet fork). Mainnet smoke test passed 2026-12-06 with a test token: `deployments/99901-smoke.json`, rerun with `script/SmokeTest.s.sol`. Still to do: deploy the real shop once the token exists and list items with `setItems` (ids/prices in README).
 4. Push to `github.com/lkus-app/hodl-house` and enable Pages (Settings → Pages → Source: GitHub Actions).
 5. Known limits: saves are local and editable; leaderboard players are sample data; on mobile the full 3D scene is heavy (Menu → Graphics → Low).
