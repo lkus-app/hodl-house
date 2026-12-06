@@ -871,7 +871,7 @@ function openSpec(id){const s=SPEC.find(x=>x.id===id),own=S.spec[id],bu=S.builde
 /* ================= on-chain shop (EVM wallet, ERC-20 → pool) ================= */
 const CH=(CFG.chains&&CFG.chains[CFG.chain])||null;
 const TRANSFER_T='0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef',PURCHASED_T='0xf761777482b4b40d2bcc0d050cfba6829900a2d8b3484bd0244ec0feeb3db504';
-const SEL={transfer:'0xa9059cbb',approve:'0x095ea7b3',allowance:'0xdd62ed3e',balanceOf:'0x70a08231',decimals:'0x313ce567',buy:'0xd96a094a',items:'0xbfb231d2',ownedItems:'0x73df448a'};
+const SEL={transfer:'0xa9059cbb',approve:'0x095ea7b3',allowance:'0xdd62ed3e',balanceOf:'0x70a08231',decimals:'0x313ce567',buy:'0xd96a094a',items:'0xbfb231d2',ownedItems:'0x73df448a',owns:'0x818d4b5d'};
 const ONCHAIN=[
  {id:1,k:'founder',n:'Founder Pass',d:'+10% rent on every room, a 3rd builder and +30 💎 with each daily login',price:500,ic:'workspace_premium'},
  {id:2,k:'diamond',n:'Diamond Glass facade',d:'Shimmering glass skin for House A. Pick it in Decorate → Paint',price:300,ic:'diamond'},
@@ -920,7 +920,8 @@ async function chainQuote(id){const it=ONCHAIN.find(x=>x.id===+id);if(!it)return
  if(!chainReady())return modal(`<h2>⛓ On-chain shop opens soon</h2><p>${h(it.n)} will be sold for ${it.price} ${h(CFG.token)} on ${h(CH?CH.name:'Elysium')}, paid straight to the project pool.</p><p class="note">The token and pool addresses aren’t set yet.</p><div class="mbtns"><button class="btn" data-act="closeModal">OK</button></div>`);
  if(!it.consumable&&chainOwns(it.k))return toast('You already own '+it.n);
  try{chainStep('Connecting wallet','Approve the connection in your wallet.');await walletConnect();const dec=await tokenDecimals();let amt=toUnits(it.price,dec);
-  if(useShop()){const si=await shopItem(it.id);if(!si.active)throw new Error('This item isn’t on sale in the shop contract yet.');amt=si.price}
+  if(useShop()){const si=await shopItem(it.id);if(!si.active)throw new Error('This item isn’t on sale in the shop contract yet.');amt=si.price;
+   if(!it.consumable&&BigInt(await W3.call(CFG.shopAddress,SEL.owns+W3.pad(S.chain.addr)+W3.uint(it.id)))>0n){S.chain.own[it.k]=1;S.chain.on[it.k]=true;applyExclusive(it.k);save();refresh();return chainDone('Already yours',`This wallet already owns ${it.n} on-chain, so nothing was charged. It’s now unlocked in this save.`,null,true)}}
   const bal=BigInt(await W3.call(CFG.tokenAddress,SEL.balanceOf+W3.pad(S.chain.addr)));
   $('#modal').dataset.busy='';$('#modal').hidden=true;mq=[];
   modal(`<h2>${I(it.ic)} ${h(it.n)}</h2><p>${h(it.d)}</p><div class="kv"><span>Price</span><span>${fromUnits(amt,dec)} ${h(CFG.token)}</span></div><div class="kv"><span>Paid to pool</span><span>${h(W3.short(CFG.poolAddress))}</span></div><div class="kv"><span>Network</span><span>${h(CH.name)}</span></div><div class="kv"><span>Your balance</span><span class="${bal<amt?'neg':''}">${fromUnits(bal,dec)} ${h(CFG.token)}</span></div>
@@ -931,12 +932,18 @@ async function chainPay(id,amtStr){const it=ONCHAIN.find(x=>x.id===+id),amt=BigI
  try{await ensureChain();
   if(useShop()){const al=BigInt(await W3.call(CFG.tokenAddress,SEL.allowance+W3.pad(from)+W3.pad(CFG.shopAddress)));
    if(al<amt){chainStep('Step 1 of 2 · Approve',`Allow the shop to take ${fromUnits(amt,await tokenDecimals())} ${CFG.token}. Confirm in your wallet.`);const ah=await W3.send({from,to:CFG.tokenAddress,data:SEL.approve+W3.pad(CFG.shopAddress)+W3.uint(amt)});chainStep('Step 1 of 2 · Approving','Waiting for the approval to be confirmed…',ah);const ar=await W3.wait(ah);if(ar.status!=='0x1')throw new Error('The approval failed on-chain.')}
+   const buyData=SEL.buy+W3.uint(it.id);try{await W3.req('eth_call',[{from,to:CFG.shopAddress,data:buyData},'latest'])}catch(e){throw new Error(shopRevert(e))}
    chainStep(al<amt?'Step 2 of 2 · Purchase':'Confirm purchase','Confirm the purchase in your wallet.');hash=await W3.send({from,to:CFG.shopAddress,data:SEL.buy+W3.uint(it.id)});chainStep('Confirming','Waiting for the block…',hash);
    const r=await W3.wait(hash);const ok=r.status==='0x1'&&r.logs.some(l=>l.address.toLowerCase()===CFG.shopAddress.toLowerCase()&&l.topics[0]===PURCHASED_T&&l.topics[1].toLowerCase().endsWith(from.slice(2))&&BigInt(l.topics[2])===BigInt(it.id));if(!ok)throw new Error('The transaction didn’t record a purchase. Nothing was granted.')}
   else{chainStep('Confirm payment','Confirm the transfer in your wallet.');hash=await W3.send({from,to:CFG.tokenAddress,data:SEL.transfer+W3.pad(CFG.poolAddress)+W3.uint(amt)});chainStep('Confirming','Waiting for the block…',hash);
    const r=await W3.wait(hash);const ok=r.status==='0x1'&&r.logs.some(l=>l.address.toLowerCase()===CFG.tokenAddress.toLowerCase()&&l.topics[0]===TRANSFER_T&&l.topics[1].toLowerCase().endsWith(from.slice(2))&&l.topics[2].toLowerCase().endsWith(CFG.poolAddress.slice(2).toLowerCase())&&BigInt(l.data)===amt);if(!ok)throw new Error('The transfer to the pool couldn’t be verified. Nothing was granted.')}
   grant(it,hash);sfx('lvl');chainDone('Purchased '+it.n,it.consumable?'+'+it.gems+' gems added.':'It’s yours, unlocked in this save. Connect the same wallet on another device and use “Restore purchases” to bring it back.',hash,true)}
  catch(e){chainDone('Purchase not completed',walletErr(e),hash,false)}}
+function shopRevert(e){const s=JSON.stringify([e&&e.data,e&&e.message,e&&e.error&&e.error.data])||'';
+ if(s.includes('569059c6'))return 'This wallet already owns this item on-chain. Use “Restore purchases” to unlock it. Nothing was charged.';
+ if(s.includes('1d99ddbf'))return 'This item isn’t on sale in the shop contract right now. Nothing was charged.';
+ if(s.includes('90b8ec18'))return 'The token payment would fail: check your balance and approval. Nothing was charged.';
+ return 'The purchase would fail on-chain, so it wasn’t sent. Nothing was charged. ('+((e&&e.message)||'reverted')+')'}
 function walletErr(e){if(e&&(e.code===4001||/user (rejected|denied)/i.test(e.message||'')))return 'You cancelled it in your wallet. Nothing was charged.';return (e&&e.message)||String(e)}
 async function chainRestore(){try{chainStep('Restoring purchases','Reading your purchases from the chain…');await walletConnect();let n=0;
   if(useShop()){const r=(await W3.call(CFG.shopAddress,SEL.ownedItems+W3.pad(S.chain.addr))).replace(/^0x/,'');const len=parseInt(r.slice(64,128)||'0',16);for(let i=0;i<len;i++){const id=parseInt(r.slice(128+i*64,192+i*64),16);const it=ONCHAIN.find(x=>x.id===id);if(it&&!it.consumable&&!S.chain.own[it.k]){S.chain.own[it.k]=1;applyExclusive(it.k);n++}}}
