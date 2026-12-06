@@ -8,7 +8,7 @@ window.HODL_CONFIG = {
   token: 'HODL',            // ticker shown in the game
 
   // Which network players pay on. Pick one of the keys in `chains`.
-  chain: 'elysium-kinetiq-testnet',
+  chain: 'elysium-kinetiq',
 
   chains: {
     // Kinetiq's Elysium (Arbitrum Orbit chain settling to HyperEVM, gas in HYPE)
@@ -22,8 +22,8 @@ window.HODL_CONFIG = {
     'elysium-kinetiq': {
       chainId: 99901,
       name: 'Elysium',
-      rpc: '',                // fill in the official public RPC once published
-      explorer: '',
+      rpc: 'https://rpc.elysium.kinetiq.xyz',
+      explorer: 'https://elysium.kinetiq.xyz',
       native: { name: 'HYPE', symbol: 'HYPE', decimals: 18 }
     },
     // Vulcan Forged's Elysium L1 (gas in LAVA)

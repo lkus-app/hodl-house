@@ -339,3 +339,13 @@ contract HodlShopElysiumForkTest is HodlShopTest {
         super.setUp();
     }
 }
+
+/// Same suite, run against a fork of Elysium mainnet (chain 99901).
+/// Run with: forge test --match-contract HodlShopElysiumMainnetForkTest
+contract HodlShopElysiumMainnetForkTest is HodlShopTest {
+    function setUp() public override {
+        vm.createSelectFork("elysium");
+        assertEq(block.chainid, 99901);
+        super.setUp();
+    }
+}
