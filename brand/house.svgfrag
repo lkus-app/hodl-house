@@ -1,0 +1,26 @@
+<g id="house" stroke="#182230" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <!-- ground tile -->
+  <polygon points="49,282 209,202 369,282 209,362" fill="#19b98a"/>
+  <polygon points="49,282 209,362 209,382 49,302" fill="#12936d"/>
+  <polygon points="209,362 369,282 369,302 209,382" fill="#0f7d5d"/>
+  <!-- path to door -->
+  <polygon points="226,320 244,310 290,333 272,343" fill="#ffcf70" stroke-width="4"/>
+  <!-- left wall + gable -->
+  <polygon points="122.1,285 200,330 200,235 122.1,190" fill="#f1e3c6"/>
+  <polygon points="122.1,190 200,235 161.05,152.5" fill="#f1e3c6"/>
+  <!-- right wall -->
+  <polygon points="200,330 295.3,275 295.3,180 200,235" fill="#fffdf8"/>
+  <!-- roof -->
+  <polygon points="122.1,190 161.05,152.5 256.35,97.5 217.4,135" fill="#e07f00"/>
+  <polygon points="200,235 295.3,180 256.35,97.5 161.05,152.5" fill="#ff9f1c"/>
+  <!-- door (right wall) -->
+  <polygon points="213,322.5 234.6,310 234.6,262 213,274.5" fill="#182230" stroke-width="5"/>
+  <circle cx="229" cy="290" r="2.6" fill="#ffcf70" stroke="none"/>
+  <!-- window (right wall) -->
+  <polygon points="252,300 282.3,282.5 282.3,252.5 252,270" fill="#9fd3c7" stroke-width="5"/>
+  <line x1="267.15" y1="291.25" x2="267.15" y2="261.25" stroke-width="4"/>
+  <!-- window (left wall) -->
+  <polygon points="174,280 148,265 148,235 174,250" fill="#9fd3c7" stroke-width="5"/>
+  <!-- round gable window -->
+  <ellipse cx="161" cy="192" rx="9" ry="10" fill="#ffcf70" stroke-width="4"/>
+</g>

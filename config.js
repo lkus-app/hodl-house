@@ -5,7 +5,7 @@
  */
 window.HODL_CONFIG = {
   game: 'HODL House',
-  token: 'HODL',            // ticker shown in the game
+  token: 'HORNT',           // ticker shown in the game
 
   // Which network players pay on. Pick one of the keys in `chains`.
   chain: 'elysium-kinetiq',
