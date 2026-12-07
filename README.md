@@ -1,4 +1,4 @@
-# HODL House
+# Hold And Rent House
 
 A crypto-themed landlord tycoon in 3D. Rent rooms to devs, degens and whales, upgrade and decorate them, grow one run-down house into a city block, and buy on-chain exclusives with the project token.
 

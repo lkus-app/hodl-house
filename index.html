@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>HODL House Tycoon</title>
+<title>Hold And Rent House</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block" rel="stylesheet">
@@ -56,10 +56,10 @@ input,select{font:16px Nunito,sans-serif}
 .bell{position:relative}.badge[hidden]{display:none!important}.badge{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;border-radius:10px;font-size:11px;font-weight:900;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px;border:2px solid #fff}
 .spd{background:var(--ink);color:#fff;border-radius:8px;padding:2px 7px;font-size:12px}
 @media(max-width:760px){.money{grid-template-columns:auto auto}#hStars,#hWallet{display:none}#sub{top:auto;bottom:84px;left:50%;right:auto;transform:translateX(-50%)}}
-@media(max-width:600px){#hud{gap:4px;padding:0 4px;top:6px}.pill{min-height:38px;padding:3px 8px;border-radius:12px}#hName b{max-width:110px;font-size:13px}.xp{width:80px}#hAssets,#hBills{display:none}.tbox{font-size:12px;gap:5px}.rail.rail{top:calc(50% + 26px);gap:5px}.rail .rb{width:48px;min-height:46px;font-size:9px;border-radius:12px}.rail .rb .ic{font-size:16px}#lrail{left:4px}#rrail{right:4px}#sub .pill{padding:2px 7px}}
+@media(max-width:600px){#hud{gap:4px;padding:0 4px;top:6px}.pill{min-height:38px;padding:3px 8px;border-radius:12px}#hName b{max-width:150px;font-size:13px}.xp{width:80px}#hAssets,#hBills{display:none}.tbox{font-size:12px;gap:5px}.rail.rail{top:calc(50% + 26px);gap:5px}.rail .rb{width:48px;min-height:46px;font-size:9px;border-radius:12px}.rail .rb .ic{font-size:16px}#lrail{left:4px}#rrail{right:4px}#sub .pill{padding:2px 7px}}
 </style>
 <header id="hud">
-  <button class="pill" id="hName" data-act="sheet" data-a="house"><b id="hHouse">HODL House</b><small id="hLv">Satoshi · Lv 1</small><span class="xp"><i id="hXp" style="width:0"></i></span></button>
+  <button class="pill" id="hName" data-act="sheet" data-a="house"><b id="hHouse">Hold And Rent House</b><small id="hLv">Satoshi · Lv 1</small><span class="xp"><i id="hXp" style="width:0"></i></span></button>
   <div class="pill tbox"><span class="ms sm">calendar_month</span><span id="hDate">Month 1, Day 1</span><span id="hClock">08.00</span><button class="spd" id="hSpd" data-act="speed" aria-label="Game speed">1×</button><button data-act="rep" id="hRep">⭐ 50</button></div>
   <button class="pill" data-act="sheet" data-a="fin"><span class="money"><span id="hCash">$0</span><span id="hAssets" style="color:var(--mut)">$0</span><span id="hProfit" class="pos">+$0/mo</span><span class="sm" id="hBills">Bills $0/mo</span></span></button>
   <button class="pill" id="hStars" data-act="rep" aria-label="Reputation stars"><span id="hStarTxt" style="color:var(--or);font-size:15px">★★★☆☆</span></button>
@@ -208,7 +208,7 @@ details{border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin-
 <script>
 {
 /* ================= CONFIG — rename for your project ================= */
-const CFG=Object.assign({game:'HODL House',token:'HODL',city1:'Dubai',city2:'Bali',chain:'elysium-kinetiq-testnet',chains:{'elysium-kinetiq-testnet':{chainId:99801,name:'Elysium Testnet',rpc:'https://testnet-rpc.elysium.kinetiq.xyz',explorer:'https://explorer-elysium-testnet.t.conduit.xyz',native:{name:'HYPE',symbol:'HYPE',decimals:18}}},tokenAddress:'',poolAddress:'',shopAddress:'',startBlock:0,prices:{},links:{web:'https://example.com',x:'https://x.com',tg:'https://t.me'}},window.HODL_CONFIG||{});
+const CFG=Object.assign({game:'Hold And Rent House',token:'HORNT',city1:'Dubai',city2:'Bali',chain:'elysium-kinetiq-testnet',chains:{'elysium-kinetiq-testnet':{chainId:99801,name:'Elysium Testnet',rpc:'https://testnet-rpc.elysium.kinetiq.xyz',explorer:'https://explorer-elysium-testnet.t.conduit.xyz',native:{name:'HYPE',symbol:'HYPE',decimals:18}}},tokenAddress:'',poolAddress:'',shopAddress:'',startBlock:0,prices:{},links:{web:'',x:'',tg:'',buy:''}},window.HODL_CONFIG||{});
 
 /* ================= helpers ================= */
 const $=s=>document.querySelector(s);
@@ -898,6 +898,7 @@ const W3={
  short:a=>a?a.slice(0,6)+'…'+a.slice(-4):''};
 const chainReady=()=>!!(CH&&W3.isAddr(CFG.tokenAddress)&&W3.isAddr(CFG.poolAddress));
 const useShop=()=>W3.isAddr(CFG.shopAddress);
+const realLink=u=>/^https:\/\/\S+$/.test(u||'')&&!/^https:\/\/(www\.)?(example\.com|x\.com|twitter\.com|t\.me)\/?$/i.test(u)&&!/example\.com/i.test(u);
 const isBurn=()=>/^0x0{36}dead$/i.test(CFG.poolAddress||'');
 const destTxt=()=>isBurn()?'burned for good (sent to the 0x…dEaD burn address)':'paid straight to the project pool';
 const chainOwns=k=>!!(S&&S.chain&&S.chain.own[k]);
@@ -956,7 +957,7 @@ async function chainRestore(){try{chainStep('Restoring purchases','Reading your 
 
 /* ================= local saves ================= */
 function saveCode(){return btoa(unescape(encodeURIComponent(JSON.stringify({...S,saved:Date.now()}))))}
-function loadFromObj(j){if(!j||j.v!==1||!j.rooms)throw new Error('That isn’t a HODL House save.');S=j;migrate();save();location.reload()}
+function loadFromObj(j){if(!j||j.v!==1||!j.rooms)throw new Error('That isn’t a Hold And Rent House save.');S=j;migrate();save();location.reload()}
 function migrate(){S.chain=S.chain||{addr:'',own:{},on:{},txs:[]};S.chain.on=S.chain.on||{};S.chain.txs=S.chain.txs||[];S.deco.own=S.deco.own||{}}
 addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()});addEventListener('pagehide',()=>{if(S)save()});
 /* ================= UI plumbing ================= */
@@ -1231,7 +1232,7 @@ const ACT={
  saveShow:()=>modal(`<h2>Your save code</h2><p class="note">Select all and copy it.</p><textarea readonly style="width:100%;height:140px;font:12px monospace;border:2px solid var(--line);border-radius:12px;padding:8px">${h(saveCode())}</textarea><div class="mbtns"><button class="btn" data-act="closeModal">Done</button></div>`),
  savePaste:()=>modal(`<h2>Load a save code</h2><p>This replaces the progress saved in this browser.</p><textarea id="svIn" style="width:100%;height:140px;font:12px monospace;border:2px solid var(--line);border-radius:12px;padding:8px" placeholder="Paste your save code"></textarea><div class="mbtns"><button class="btn ghost" data-act="closeModal">Cancel</button><button class="btn red" data-act="saveLoadCode">Load and replace</button></div>`),
  saveLoadCode:()=>{try{const t=$('#svIn').value.trim();loadFromObj(JSON.parse(decodeURIComponent(escape(atob(t)))))}catch(e){toast('That code didn’t work: '+e.message)}},
- whitepaper:()=>modal(`<h2>📄 ${h(CFG.game)}</h2><p>Build a crypto co-living empire: rent rooms to devs, degens and whales, grow from one run-down house to a skyline, and climb the landlord leaderboard.</p><div class="kv"><span>Token</span><span>${h(CFG.token)}</span></div><p class="note">Swap these links for your own in the CFG block at the top of the script.</p><div class="mbtns"><a class="btn ghost" href="${h(CFG.links.web)}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Website</a><a class="btn ghost" href="${h(CFG.links.x)}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">X</a><a class="btn ghost" href="${h(CFG.links.tg)}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">Telegram</a></div><div class="mbtns"><button class="btn" data-act="closeModal">Close</button></div>`),
+ whitepaper:()=>modal(`<h2>📄 ${h(CFG.game)}</h2><p>Build a crypto co-living empire: rent rooms to devs, degens and whales, grow from one run-down house to a skyline, and climb the landlord leaderboard.</p><div class="kv"><span>Token</span><span>${h(CFG.token)}</span></div>${(()=>{const L=[['web','Website'],['x','X'],['tg','Telegram'],['buy','Buy '+CFG.token]].filter(([k])=>realLink(CFG.links[k]));return L.length?`<div class="mbtns">${L.map(([k,n])=>`<a class="btn ghost" href="${h(CFG.links[k])}" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">${h(n)}</a>`).join('')}</div>`:''})()}<div class="mbtns"><button class="btn" data-act="closeModal">Close</button></div>`),
  city:n=>modal(`<h2>${n==='1'?'🏙️ '+h(CFG.city1):'🌴 '+h(CFG.city2)}</h2><p>A second city with its own houses and leaderboard. Opens at Level 15 — you’re Level ${S.lv}.</p><div class="mbtns"><button class="btn" data-act="closeModal">OK</button></div>`),
  events:()=>{modal(`<h2>🔔 News</h2>${S.events.length?S.events.map(e=>`<div class="row" style="flex-direction:column;align-items:stretch"><b>${h(evText(e))}</b><small class="note">Expires in ${Math.max(0,Math.ceil((e.exp-S.t)/60))} game hours</small><div class="mbtns" style="margin-top:4px">${EV[e.k].c.map((c,i)=>`<button class="btn ${i===0?'or':'ghost'}" data-act="evPick" data-a="${e.id}" data-b="${i}">${h(c[0])}</button>`).join('')}</div></div>`).join(''):'<div class="empty">All quiet in the neighbourhood.</div>'}<div class="mbtns"><button class="btn" data-act="closeModal">Close</button></div>`)},
  evPick:(id,i)=>{const ix=S.events.findIndex(e=>String(e.id)===String(id));if(ix<0)return;const e=S.events.splice(ix,1)[0];resolveEvent(e,+i);closeModal();if(S.events.length)ACT.events()},

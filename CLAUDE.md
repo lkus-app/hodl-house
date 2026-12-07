@@ -1,4 +1,4 @@
-# HODL House — context for Claude Code
+# Hold And Rent House — context for Claude Code
 
 A 3D crypto-themed landlord tycoon (a remake of the mechanics of "Papi Kos Simulator", with all-original art and names). Static site: no build step.
 

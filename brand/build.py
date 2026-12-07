@@ -48,19 +48,20 @@ banner = f"""{HEAD}
 </g>
 <rect x="0" y="452" width="1500" height="48" fill="#19b98a"/>
 <rect x="0" y="452" width="1500" height="6" fill="#182230"/>
-{tree(790, 440, 1.1)}
-<g transform="translate(1135,140) scale(.86)">{house}</g>
-<g transform="translate(830,72) scale(1.12)">{house}</g>
+{tree(860, 440, 1.1)}
+<g transform="translate(1168,150) scale(.84)">{house}</g>
+<g transform="translate(905,72) scale(1.12)">{house}</g>
 {tree(1440, 445, .9)}
-{coin(1395, 120, 46)}{coin(1240, 210, 30)}
+{coin(1395, 120, 46)}{coin(1185, 108, 28)}
 {sparkle(1310, 175, 1)}{sparkle(1060, 60, .8)}
-<text x="92" y="190" class="t" font-size="138" fill="#182230" stroke="#fffdf8" stroke-width="14" paint-order="stroke">HODL House</text>
-<text x="96" y="252" class="n" font-size="40" font-weight="900" fill="#182230">The landlord tycoon on Elysium</text>
-<g transform="translate(96,284)">
-  <rect width="600" height="64" rx="32" fill="#ff9f1c" stroke="#182230" stroke-width="5"/>
-  <text x="300" y="43" text-anchor="middle" class="n" font-size="30" font-weight="900" fill="#182230">Spend $HORNT. Every buy is burned.</text>
+<text x="92" y="138" class="t" font-size="112" fill="#182230" stroke="#fffdf8" stroke-width="13" paint-order="stroke">Hold And Rent</text>
+<text id="l2" x="92" y="250" class="t" font-size="112" fill="#182230" stroke="#fffdf8" stroke-width="13" paint-order="stroke">House</text>
+<g id="pill" transform="translate(440,196)">
+  <rect width="560" height="60" rx="30" fill="#ff9f1c" stroke="#182230" stroke-width="5"/>
+  <text x="280" y="40" text-anchor="middle" class="n" font-size="27" font-weight="900" fill="#182230">Spend $HORNT. Every buy is burned.</text>
 </g>
-</svg></body></html>"""
+<text x="96" y="306" class="n" font-size="36" font-weight="900" fill="#182230">The landlord tycoon on Elysium</text>
+</svg><script>document.fonts.ready.then(()=>{{const w=document.getElementById("l2").getComputedTextLength();document.getElementById("pill").setAttribute("transform",`translate(${{92+w+34}},196)`)}})</script></body></html>"""
 
 (here / "logo.html").write_text(logo, encoding="utf-8")
 (here / "banner.html").write_text(banner, encoding="utf-8")

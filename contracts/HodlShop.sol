@@ -2,7 +2,7 @@
 pragma solidity ^0.8.20;
 
 /// @title HodlShop
-/// @notice Sells HODL House in-game items for an ERC-20 token.
+/// @notice Sells Hold And Rent House in-game items for an ERC-20 token.
 ///         Every payment goes straight from the buyer to the pool wallet:
 ///         this contract never holds tokens.
 ///         Exclusive (non-consumable) items are recorded on-chain so the game

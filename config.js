@@ -1,10 +1,10 @@
 /*
- * HODL House — project settings.
+ * Hold And Rent House — project settings.
  * Edit this file to point the game at your chain, token and pool.
  * Purchases stay switched off until tokenAddress and poolAddress are both set.
  */
 window.HODL_CONFIG = {
-  game: 'HODL House',
+  game: 'Hold And Rent House',
   token: 'HORNT',           // ticker shown in the game
 
   // Which network players pay on. Pick one of the keys in `chains`.
@@ -44,9 +44,11 @@ window.HODL_CONFIG = {
   // Optional price overrides in whole tokens, by item id: { 1: 500, 101: 10 }
   prices: {},
 
+  // Shown in Menu → Whitepaper & links. Placeholders and empty values are hidden.
   links: {
-    web: 'https://example.com',
-    x: 'https://x.com',
-    tg: 'https://t.me'
+    web: '',
+    x: '',
+    tg: '',
+    buy: ''    // where to buy the token (launchpad or DEX page)
   }
 };
