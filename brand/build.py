@@ -60,7 +60,7 @@ banner = f"""{HEAD}
   <rect width="560" height="60" rx="30" fill="#ff9f1c" stroke="#182230" stroke-width="5"/>
   <text x="280" y="40" text-anchor="middle" class="n" font-size="27" font-weight="900" fill="#182230">Spend $HORNT. Every buy is burned.</text>
 </g>
-<text x="96" y="306" class="n" font-size="36" font-weight="900" fill="#182230">The landlord tycoon on Elysium</text>
+<text x="96" y="306" class="n" font-size="36" font-weight="900" fill="#182230">The landlord tycoon on Elysium <tspan fill="#0f7d5d">· rentedhouse.xyz</tspan></text>
 </svg><script>document.fonts.ready.then(()=>{{const w=document.getElementById("l2").getComputedTextLength();document.getElementById("pill").setAttribute("transform",`translate(${{92+w+34}},196)`)}})</script></body></html>"""
 
 (here / "logo.html").write_text(logo, encoding="utf-8")

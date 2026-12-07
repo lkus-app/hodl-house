@@ -1,6 +1,6 @@
 # Hold And Rent House — context for Claude Code
 
-A 3D crypto-themed landlord tycoon (a remake of the mechanics of "Papi Kos Simulator", with all-original art and names). Static site: no build step.
+Live at https://www.rentedhouse.xyz (Vercel project `hodl-house`, deploy with `npx vercel deploy --prod` from the repo root; old URL hodl-house.vercel.app still works). Ticker $HORNT. A 3D crypto-themed landlord tycoon (a remake of the mechanics of "Papi Kos Simulator", with all-original art and names). Static site: no build step.
 
 ## Files
 - `index.html` — the whole game, one file: UI (HUD, rails, dock, sheets, room panel), simulation, 3D world (three.js r128 from cdnjs, plus a 2D canvas fallback), wallet + on-chain shop, local saves.

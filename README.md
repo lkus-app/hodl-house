@@ -1,5 +1,7 @@
 # Hold And Rent House
 
+Play at **https://www.rentedhouse.xyz** (Vercel). Token: $HORNT on Elysium.
+
 A crypto-themed landlord tycoon in 3D. Rent rooms to devs, degens and whales, upgrade and decorate them, grow one run-down house into a city block, and buy on-chain exclusives with the project token.
 
 Everything runs in the browser: one `index.html`, a `config.js` for your project settings, and [three.js](https://threejs.org) loaded from cdnjs. No build step and no server.
@@ -85,7 +87,11 @@ Some Elysium RPCs reject transactions with a hard-coded 21,000 gas limit; let th
 - **Progress lives in the player's browser.** Anyone can edit their own local save, so in-game cash, levels and the leaderboard are not tamper-proof. On-chain ownership (with the shop contract) is the source of truth for exclusives. A server would be needed for a trusted leaderboard or anything with real-money value.
 - The leaderboard and "other players" are sample data until a backend exists.
 
-## Publishing on GitHub Pages
+## Hosting
+
+The live site is the Vercel project `hodl-house` with the domain `www.rentedhouse.xyz` (the bare `rentedhouse.xyz` redirects to it; DNS is on Vercel nameservers). Deploy from the repo root with `npx vercel deploy --prod`; `.vercelignore` limits the upload to `index.html` and `config.js`.
+
+### GitHub Pages (mirror)
 
 This repo includes `.github/workflows/pages.yml`. In the repo, open **Settings → Pages**, set **Source** to **GitHub Actions**, then push to `main`. The site appears at `https://<owner>.github.io/<repo>/`.
 
