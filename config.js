@@ -36,13 +36,14 @@ window.HODL_CONFIG = {
     }
   },
 
-  tokenAddress: '',   // ERC-20 contract of the project token, e.g. '0x1234…'
+  tokenAddress: '0xF4710510DaD5c712eA824E7B90d7C6aa38E7E221',   // $HORNT
   poolAddress: '0x000000000000000000000000000000000000dEaD',    // receives every purchase; 0x…dEaD = burn
-  shopAddress: '',    // optional: deployed contracts/HodlShop.sol (records ownership on-chain)
-  startBlock: 0,      // first block to scan when restoring direct-transfer purchases
+  shopAddress: '0xD28911C40F557CE985300B649b16d5fE1F360A5d',    // HodlShop on Elysium mainnet (records ownership on-chain)
+  startBlock: 19309615,      // first block to scan when restoring direct-transfer purchases
 
   // Optional price overrides in whole tokens, by item id: { 1: 500, 101: 10 }
-  prices: {},
+  // Must match the shop contract's listed prices (the contract price is what gets charged).
+  prices: { 1: 5000000, 2: 3000000, 3: 4000000, 4: 2500000, 5: 2000000, 6: 6000000, 7: 3500000, 8: 8000000, 9: 1500000, 10: 3000000, 11: 1000000, 101: 100000, 102: 500000, 103: 1000000 },
 
   // Shown in Menu → Whitepaper & links. Placeholders and empty values are hidden.
   links: {

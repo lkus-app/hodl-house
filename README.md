@@ -47,22 +47,22 @@ Purchases stay switched off ("opening soon") until `tokenAddress` and `poolAddre
 
 Item ids (match these when you call `setItems`; prices are in whole tokens here, convert to base units for the contract):
 
-| Id | Item | Default price | Type |
+| Id | Item | Price (HORNT, live on the shop) | Type |
 | --- | --- | --- | --- |
-| 1 | Founder Pass: +10% rent, 3rd builder, +30 gems per daily login | 500 | exclusive |
-| 2 | Diamond Glass facade | 300 | exclusive |
-| 3 | Rooftop helipad + helicopter | 400 | exclusive |
-| 4 | Gold supercar on a turntable | 250 | exclusive |
-| 5 | Laser-eyes billboard | 200 | exclusive |
-| 6 | Whale superyacht (+$500/day) | 600 | exclusive |
-| 7 | Golden bull plaza (+5 reputation) | 350 | exclusive |
-| 8 | Legendary tenant: The Founder (3× rent) | 800 | exclusive |
-| 9 | Laser-eyed Shiba pet | 150 | exclusive |
-| 10 | Nightly fireworks (+3 happiness) | 300 | exclusive |
-| 11 | On-chain OG title | 100 | exclusive |
-| 101 | 100 gems | 10 | consumable |
-| 102 | 550 gems | 50 | consumable |
-| 103 | 1,200 gems | 100 | consumable |
+| 1 | Founder Pass: +10% rent, 3rd builder, +30 gems per daily login | 5,000,000 | exclusive |
+| 2 | Diamond Glass facade | 3,000,000 | exclusive |
+| 3 | Rooftop helipad + helicopter | 4,000,000 | exclusive |
+| 4 | Gold supercar on a turntable | 2,500,000 | exclusive |
+| 5 | Laser-eyes billboard | 2,000,000 | exclusive |
+| 6 | Whale superyacht (+$500/day) | 6,000,000 | exclusive |
+| 7 | Golden bull plaza (+5 reputation) | 3,500,000 | exclusive |
+| 8 | Legendary tenant: The Founder (3× rent) | 8,000,000 | exclusive |
+| 9 | Laser-eyed Shiba pet | 1,500,000 | exclusive |
+| 10 | Nightly fireworks (+3 happiness) | 3,000,000 | exclusive |
+| 11 | On-chain OG title | 1,000,000 | exclusive |
+| 101 | 100 gems | 100,000 | consumable |
+| 102 | 550 gems | 500,000 | consumable |
+| 103 | 1,200 gems | 1,000,000 | consumable |
 
 ### Deploying the shop contract (Foundry)
 
@@ -71,10 +71,11 @@ forge create contracts/HodlShop.sol:HodlShop \
   --rpc-url $ELYSIUM_RPC --private-key $DEPLOYER_KEY --broadcast \
   --constructor-args $TOKEN_ADDRESS $POOL_ADDRESS
 
-# list items (prices in base units: 500 tokens with 18 decimals = 500e18)
+# list items (prices in base units: 5,000,000 HORNT with 18 decimals = 5000000e18)
+# keep config.js `prices` in sync: the shop list shows those, the contract price is what gets charged
 cast send $SHOP "setItems(uint256[],uint128[],bool[])" \
   "[1,2,3,4,5,6,7,8,9,10,11,101,102,103]" \
-  "[500e18,300e18,400e18,250e18,200e18,600e18,350e18,800e18,150e18,300e18,100e18,10e18,50e18,100e18]" \
+  "[5000000e18,3000000e18,4000000e18,2500000e18,2000000e18,6000000e18,3500000e18,8000000e18,1500000e18,3000000e18,1000000e18,100000e18,500000e18,1000000e18]" \
   "[false,false,false,false,false,false,false,false,false,false,false,true,true,true]" \
   --rpc-url $ELYSIUM_RPC --private-key $DEPLOYER_KEY
 ```

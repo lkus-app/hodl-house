@@ -1,6 +1,6 @@
 {
   "chainId": 99901,
-  "note": "Production HORNT shop. Items not listed yet (prices pending). Purchases burn to 0x...dEaD.",
+  "note": "Production HORNT shop. Purchases burn to 0x...dEaD.",
   "date": "2026-12-07",
   "token": "0xF4710510DaD5c712eA824E7B90d7C6aa38E7E221",
   "tokenSymbol": "HORNT",
@@ -8,5 +8,23 @@
   "pool": "0x000000000000000000000000000000000000dEaD",
   "owner": "0x30c605c298A194478ad2c087A83F91f88a6B9D98",
   "deployTx": "0xf210837da70ab2cfcbf9f84bacf16e7f20f0bce45e676bfb738ae01d6e659e19",
-  "buyLink": "https://montramarkets.xyz/token/0xf4710510dad5c712ea824e7b90d7c6aa38e7e221"
+  "buyLink": "https://montramarkets.xyz/token/0xf4710510dad5c712ea824e7b90d7c6aa38e7e221",
+  "setItemsTx": "0x230d282279d757aef16dd0e1bd05bfbf1adc604294cf3af0183bdec9a597fd10",
+  "deployBlock": 19309615,
+  "pricesHORNT": {
+    "1": 5000000,
+    "2": 3000000,
+    "3": 4000000,
+    "4": 2500000,
+    "5": 2000000,
+    "6": 6000000,
+    "7": 3500000,
+    "8": 8000000,
+    "9": 1500000,
+    "10": 3000000,
+    "11": 1000000,
+    "101": 100000,
+    "102": 500000,
+    "103": 1000000
+  }
 }
