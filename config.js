@@ -47,7 +47,7 @@ window.HODL_CONFIG = {
   // Shown in Menu → Whitepaper & links. Placeholders and empty values are hidden.
   links: {
     web: 'https://www.rentedhouse.xyz',
-    x: '',
+    x: 'https://x.com/rentedhousrk',
     tg: '',
     buy: ''    // where to buy the token (launchpad or DEX page)
   }
