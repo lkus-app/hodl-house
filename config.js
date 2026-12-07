@@ -49,6 +49,6 @@ window.HODL_CONFIG = {
     web: 'https://www.rentedhouse.xyz',
     x: 'https://x.com/rentedhousrk',
     tg: '',
-    buy: ''    // where to buy the token (launchpad or DEX page)
+    buy: 'https://montramarkets.xyz/token/0xf4710510dad5c712ea824e7b90d7c6aa38e7e221'    // where to buy the token (launchpad or DEX page)
   }
 };

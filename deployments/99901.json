@@ -1,0 +1,12 @@
+{
+  "chainId": 99901,
+  "note": "Production HORNT shop. Items not listed yet (prices pending). Purchases burn to 0x...dEaD.",
+  "date": "2026-12-07",
+  "token": "0xF4710510DaD5c712eA824E7B90d7C6aa38E7E221",
+  "tokenSymbol": "HORNT",
+  "shop": "0xD28911C40F557CE985300B649b16d5fE1F360A5d",
+  "pool": "0x000000000000000000000000000000000000dEaD",
+  "owner": "0x30c605c298A194478ad2c087A83F91f88a6B9D98",
+  "deployTx": "0xf210837da70ab2cfcbf9f84bacf16e7f20f0bce45e676bfb738ae01d6e659e19",
+  "buyLink": "https://montramarkets.xyz/token/0xf4710510dad5c712ea824e7b90d7c6aa38e7e221"
+}
